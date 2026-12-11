@@ -24,4 +24,5 @@ SRC_URI:append:tqmlx2160a = "\
     file://tq/features/ubi.cfg \
     file://tq/features/usb.cfg \
     file://tq/features/trusted-keys.cfg \
+    file://0001-arm64-dts-fsl-lx2160a-tqmlx2160a-mblx2160a-use-DPMAC.patch \
 "

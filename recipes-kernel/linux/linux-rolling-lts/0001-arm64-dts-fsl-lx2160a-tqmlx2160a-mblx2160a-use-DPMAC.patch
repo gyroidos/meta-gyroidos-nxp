@@ -1,0 +1,69 @@
+From 55132150b13f48ac8870708563ad13c6e18daed7 Mon Sep 17 00:00:00 2001
+From: Matthias Schiffer <matthias.schiffer@tq-group.com>
+Date: Wed, 14 May 2025 12:53:06 +0200
+Subject: [PATCH] arm64: dts: fsl-lx2160a-tqmlx2160a-mblx2160a: use DPMAC 17
+ and 18 for SGMII in SERDES2 configs 7 and 11
+
+We have been informed that using DPMAC 17 and 18 for RGMII when SERDES2
+is configured to provide SGMII lanes for these MACs is unsupported and
+will cause errors in certain DPAA2 configurations. Update these
+configurations to use SGMII instead.
+
+The total number of available Gbit Ethernet ports does not change, but
+the PHYs and physical ports corresponding to DPMAC 17 and 18 do.
+
+Signed-off-by: Matthias Schiffer <matthias.schiffer@tq-group.com>
+---
+ .../fsl-lx2160a-tqmlx2160a-mblx2160a_x_11_x.dtso     | 12 ++++++++++++
+ .../fsl-lx2160a-tqmlx2160a-mblx2160a_x_7_x.dtso      | 12 ++++++++++++
+ 2 files changed, 24 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/freescale/fsl-lx2160a-tqmlx2160a-mblx2160a_x_11_x.dtso b/arch/arm64/boot/dts/freescale/fsl-lx2160a-tqmlx2160a-mblx2160a_x_11_x.dtso
+index 6d0c808cd840..0847c786dc1c 100644
+--- a/arch/arm64/boot/dts/freescale/fsl-lx2160a-tqmlx2160a-mblx2160a_x_11_x.dtso
++++ b/arch/arm64/boot/dts/freescale/fsl-lx2160a-tqmlx2160a-mblx2160a_x_11_x.dtso
+@@ -32,6 +32,18 @@ &dpmac16 {
+ 	managed = "in-band-status";
+ };
+ 
++&dpmac17 {
++	phy-handle = <&dp83867_1_2>;
++	phy-connection-type = "sgmii";
++	managed = "in-band-status";
++};
++
++&dpmac18 {
++	phy-handle = <&dp83867_1_3>;
++	phy-connection-type = "sgmii";
++	managed = "in-band-status";
++};
++
+ &pcs_mdio12 {
+ 	status = "okay";
+ };
+diff --git a/arch/arm64/boot/dts/freescale/fsl-lx2160a-tqmlx2160a-mblx2160a_x_7_x.dtso b/arch/arm64/boot/dts/freescale/fsl-lx2160a-tqmlx2160a-mblx2160a_x_7_x.dtso
+index db88a86ff69c..7520f105d5d8 100644
+--- a/arch/arm64/boot/dts/freescale/fsl-lx2160a-tqmlx2160a-mblx2160a_x_7_x.dtso
++++ b/arch/arm64/boot/dts/freescale/fsl-lx2160a-tqmlx2160a-mblx2160a_x_7_x.dtso
+@@ -30,6 +30,18 @@ &dpmac16 {
+ 	managed = "in-band-status";
+ };
+ 
++&dpmac17 {
++	phy-handle = <&dp83867_1_2>;
++	phy-connection-type = "sgmii";
++	managed = "in-band-status";
++};
++
++&dpmac18 {
++	phy-handle = <&dp83867_1_3>;
++	phy-connection-type = "sgmii";
++	managed = "in-band-status";
++};
++
+ &pcs_mdio12 {
+ 	status = "okay";
+ };
+-- 
+2.53.0
+
